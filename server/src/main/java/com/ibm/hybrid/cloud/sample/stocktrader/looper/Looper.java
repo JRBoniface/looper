@@ -32,30 +32,30 @@ import java.io.StringWriter;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-//CDI 1.2
-import javax.inject.Inject;
-import javax.enterprise.context.RequestScoped;
+//CDI 4.0
+import jakarta.inject.Inject;
+import jakarta.enterprise.context.ApplicationScoped;
 
-//JAX-RS 2.0  (JSR 339)
-import javax.ws.rs.core.Application;
-import javax.ws.rs.core.Context;
-import javax.ws.rs.ApplicationPath;
-import javax.ws.rs.GET;
-import javax.ws.rs.DELETE;
-import javax.ws.rs.Produces;
-import javax.ws.rs.QueryParam;
-import javax.ws.rs.Path;
+//JAX-RS 3.1
+import jakarta.ws.rs.core.Application;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.ApplicationPath;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
+import jakarta.ws.rs.Path;
 
-//mpConfig 1.2
+//mpConfig 3.1
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
-//mpRestClient 1.0
+//mpRestClient 3.0
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 
 
 @ApplicationPath("/")
 @Path("/")
-@RequestScoped
+@ApplicationScoped
 /** Runs a set of Broker REST API calls in a loop. */
 public class Looper extends Application {
 	private static final String BASE_ID = "Looper";

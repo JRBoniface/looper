@@ -14,16 +14,27 @@
 #   limitations under the License.
 
 # FROM websphere-liberty:microProfile4
-FROM openliberty/open-liberty:25.0.0.3-full-java17-openj9-ubi
+# FROM openliberty/open-liberty:25.0.0.3-full-java17-openj9-ubi
+FROM icr.io/appcafe/open-liberty:25.0.0.9-full-java21-openj9-ubi-minimal
 
 USER root
-RUN echo 'cjot' | passwd --stdin root
+# RUN echo 'cjot' | passwd --stdin root
 
-# Set up ping and nc to work when kubectl exec'd into the pod (note you have to "su" once kubectl exec'd in, for it to work)
+# Set up ping and nc to work when kubectl exec'd into the pod
 # Note I prefer nc over telnet, for security and other reasons - see https://geekflare.com/telnet-on-rhel/ for more info
-RUN yum -y install iputils nc
+RUN microdnf install -y iputils nc && microdnf clean all
 
 COPY --chown=1001:0 config /config
+
+# OpenTelemetry configuration used for local builds - when deployed via Helm chart, these will be set via environment variables within the chart
+ENV OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317
+# Disabled by default, enable for testing
+ENV OTEL_SDK_DISABLED=false
+ENV OTEL_TRACES_EXPORTER=otlp
+ENV OTEL_LOGS_EXPORTER=otlp
+ENV OTEL_METRICS_EXPORTER=otlp
+ENV OTEL_SERVICE_NAME=looper
+
 
 # This script will add the requested XML snippets to enable Liberty features and grow image to be fit-for-purpose using featureUtility. 
 # Only available in 'kernel-slim'. The 'full' tag already includes all features for convenience.

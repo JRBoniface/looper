@@ -15,9 +15,8 @@
 <server description="Looper server">
     <!-- Enable features -->
     <featureManager>
-        <feature>microProfile-4.1</feature>
-        <feature>appSecurity-2.0</feature>
-        <feature>jwtSso-1.0</feature>
+        <feature>microProfile-7.1</feature>
+        <feature>appSecurity-5.0</feature>
     </featureManager>
 
     <variable name="JWT_AUDIENCE" defaultValue="stock-trader"/>
@@ -25,6 +24,8 @@
     <variable name="TRACE_SPEC"   defaultValue="*=info"/>
 
     <logging traceSpecification="${TRACE_SPEC}" consoleLogLevel="INFO" />
+
+    <mpTelemetry source="message, trace, ffdc"/>
 
     <!-- To access this server from a remote client add a host attribute to the following element, e.g. host="*" -->
     <httpEndpoint httpPort="9080" httpsPort="9443" host="*" id="defaultHttpEndpoint"/>
@@ -37,7 +38,6 @@
 
     <ssl id="defaultSSLConfig" keyStoreRef="defaultKeyStore" trustStoreRef="defaultTrustStore" trustDefaultCerts="true" />
 
-    <jwtSso id="defaultJwtSso" jwtBuilderRef="defaultJWT" setCookieSecureFlag="false"/>
     <jwtBuilder id="defaultJWT" keyStoreRef="defaultTrustStore" keyAlias="jwtSigner" issuer="${JWT_ISSUER}" audiences="${JWT_AUDIENCE}" />
     <mpJwt id="stockTraderJWT" audiences="${JWT_AUDIENCE}" issuer="${JWT_ISSUER}" keyName="jwtSigner" ignoreApplicationAuthMethod="false" expiry="12h" sslRef="defaultSSLConfig"/>
 

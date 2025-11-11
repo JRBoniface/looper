@@ -20,11 +20,11 @@ import java.math.RoundingMode;
 import java.text.NumberFormat;
 import java.util.Iterator;
 
-//JSON-P 1.0 (JSR 353).  This replaces my old usage of IBM's JSON4J (com.ibm.json.java.JSONObject)
-import javax.json.Json;
-import javax.json.JsonNumber;
-import javax.json.JsonObject;
-import javax.json.JsonObjectBuilder;
+//JSON-P 2.1 (Jakarta EE).  This replaces my old usage of IBM's JSON4J (com.ibm.json.java.JSONObject)
+import jakarta.json.Json;
+import jakarta.json.JsonNumber;
+import jakarta.json.JsonObject;
+import jakarta.json.JsonObjectBuilder;
 
 
 /** JSON-B POJO class representing a Broker JSON object */
